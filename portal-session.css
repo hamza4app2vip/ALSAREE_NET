@@ -1,0 +1,356 @@
+/* Session screens share the login identity; RouterOS scripts and generated balance markup stay intact. */
+body.portal-page[data-network-page="status"],
+body.portal-page[data-network-page="success"],
+body.portal-page[data-network-page="logout"] {
+  --pri:var(--portal-blue);
+  --pur:var(--portal-gold);
+  --acc:var(--portal-gold);
+  --ok:var(--portal-success);
+  --tx2:var(--portal-ink);
+  --tx3:var(--portal-muted);
+  --inp-b:var(--portal-line);
+  --inp-bg:var(--portal-soft);
+  --card-b:var(--portal-line);
+  --status-ink:var(--portal-ink);
+  --status-muted:var(--portal-muted);
+  --status-line:var(--portal-line);
+  --status-surface:var(--portal-card);
+  --message-ink:var(--portal-ink);
+  --message-muted:var(--portal-muted);
+  --message-line:var(--portal-line);
+  --message-surface:var(--portal-card);
+  --message-surface-soft:var(--portal-soft);
+  padding:0;
+  background:var(--portal-page);
+}
+body.portal-page[data-network-page="status"]::before,
+body.portal-page[data-network-page="success"]::before,
+body.portal-page[data-network-page="logout"]::before {display:none}
+
+body.portal-page .portal-message-app,
+body.portal-page[data-network-page="status"] .status-portal-page.portal-app {
+  display:block;
+  height:auto;
+  min-height:100vh;
+  min-height:100dvh;
+  width:min(100%,863px);
+  max-width:863px;
+  margin:0 auto;
+  padding:0;
+  border:0;
+  border-radius:0;
+  box-shadow:none;
+  overflow:hidden;
+}
+
+/* Live state and date remain visible beneath the shared navigation. */
+body.portal-page[data-network-page="status"] .session-live-row {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin:18px 34px 0;
+}
+body.portal-page[data-network-page="status"] .live-badge {
+  min-height:34px;
+  padding:7px 12px;
+  border:1px solid #b6e8cd;
+  border-radius:12px;
+  background:#eefaf3;
+  color:#156b42;
+  font-size:12px;
+  font-weight:700;
+}
+body.portal-page[data-network-page="status"] .live-dot {
+  width:7px;
+  height:7px;
+  background:#16804b;
+  box-shadow:0 0 0 4px #16804b12;
+  animation:none;
+}
+body.portal-page[data-network-page="status"] .hdr-date {
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+  flex-direction:column;
+  min-height:34px;
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  color:var(--portal-muted);
+  font-size:11px;
+  line-height:1.45;
+  white-space:normal;
+}
+body.portal-page[data-network-page="status"] .hdr-date strong {color:var(--portal-ink);font-size:12px;font-weight:500}
+body.portal-page[data-network-page="status"] .status-content {
+  display:grid;
+  grid-template-columns:minmax(0,1.06fr) minmax(0,1fr);
+  grid-template-areas:"heading heading" "user user" "balance stats" "actions points" "updated updated";
+  width:100%;
+  max-width:none;
+  margin:0;
+  padding:20px 34px 24px;
+  gap:14px;
+  background:transparent;
+  overflow:visible;
+}
+body.portal-page[data-network-page="status"] .status-heading {
+  grid-area:heading;
+  display:block;
+  margin:0 0 2px;
+  padding:0;
+  text-align:center;
+}
+body.portal-page[data-network-page="status"] .status-eyebrow {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:29px;
+  margin:0 0 8px;
+  padding:5px 12px;
+  border:1px solid var(--portal-line);
+  border-radius:10px;
+  background:var(--portal-soft);
+  color:var(--portal-blue);
+  font-size:12px;
+  font-weight:500;
+}
+body.portal-page[data-network-page="status"] .status-heading h1 {
+  margin:0 0 8px;
+  color:var(--portal-ink);
+  font-size:34px;
+  font-weight:900;
+  line-height:1.45;
+}
+body.portal-page[data-network-page="status"] .status-heading p {
+  max-width:540px;
+  margin:0 auto;
+  color:var(--portal-muted);
+  font-size:14px;
+  line-height:1.75;
+}
+body.portal-page[data-network-page="status"] .user-card,
+body.portal-page[data-network-page="status"] .data-card,
+body.portal-page[data-network-page="status"] .stat-card,
+body.portal-page[data-network-page="status"] .no-data-box {
+  margin:0;
+  min-width:0;
+  border:1px solid var(--portal-line);
+  border-radius:24px;
+  background:var(--portal-card);
+  box-shadow:0 6px 24px #36baf411;
+}
+body.portal-page[data-network-page="status"] .user-card {grid-area:user;gap:14px;padding:17px 20px}
+body.portal-page[data-network-page="status"] .user-card::before,
+body.portal-page[data-network-page="status"] .user-card::after,
+body.portal-page[data-network-page="status"] .data-card::before {display:none}
+body.portal-page[data-network-page="status"] .user-avatar {
+  flex:0 0 48px;
+  width:48px;
+  height:48px;
+  border:1px solid var(--portal-line);
+  border-radius:16px;
+  background:var(--portal-soft);
+  color:var(--portal-blue);
+  box-shadow:none;
+  font-size:23px;
+}
+body.portal-page[data-network-page="status"] .user-greeting {
+  margin:0 0 5px;
+  padding:0;
+  border:0;
+  background:transparent;
+  color:var(--portal-muted);
+  font-size:12px;
+  font-weight:500;
+}
+body.portal-page[data-network-page="status"] .user-name {color:var(--portal-ink);font-size:22px;font-weight:900;line-height:1.4}
+body.portal-page[data-network-page="status"] #progress-container {grid-area:balance;display:flex;min-width:0}
+body.portal-page[data-network-page="status"] .data-card,
+body.portal-page[data-network-page="status"] .no-data-box {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  width:100%;
+  min-height:278px;
+  padding:22px 16px;
+  color:var(--portal-muted);
+}
+body.portal-page[data-network-page="status"] .data-title {
+  display:inline-flex;
+  min-height:32px;
+  margin:0 0 18px;
+  padding:6px 12px;
+  border:1px solid var(--portal-line);
+  border-radius:12px;
+  background:var(--portal-soft);
+  color:var(--portal-blue);
+  font-size:13px;
+  font-weight:500;
+}
+body.portal-page[data-network-page="status"] .circle-wrap,
+body.portal-page[data-network-page="status"] .circle-wrap svg {width:172px;height:172px}
+body.portal-page[data-network-page="status"] .circle-wrap {margin:0 auto}
+body.portal-page[data-network-page="status"] .circle-track {stroke:var(--portal-line)}
+body.portal-page[data-network-page="status"] .circle-pct {color:var(--portal-blue);font-size:36px;font-weight:900}
+body.portal-page[data-network-page="status"] .circle-sub {color:var(--portal-muted);font-size:12px;font-weight:500;line-height:1.5}
+body.portal-page[data-network-page="status"] .stats-grid {grid-area:stats;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0}
+body.portal-page[data-network-page="status"] .stat-card {min-height:123px;padding:15px 9px;border-radius:20px}
+body.portal-page[data-network-page="status"] .stat-icon {width:37px;height:37px;margin:0 auto 8px;border:1px solid var(--portal-line);border-radius:12px;font-size:16px}
+body.portal-page[data-network-page="status"] .icon-dl,
+body.portal-page[data-network-page="status"] .icon-rem {background:var(--portal-soft);color:var(--portal-blue)}
+body.portal-page[data-network-page="status"] .icon-ul {background:#f4efff;color:#7555a6;border-color:#ddd0f3}
+body.portal-page[data-network-page="status"] .icon-time {background:#eefaf3;color:#156b42;border-color:#b6e8cd}
+body.portal-page[data-network-page="status"] .stat-label {margin:0 0 5px;color:var(--portal-muted);font-size:12px;font-weight:400}
+body.portal-page[data-network-page="status"] .stat-value {max-width:100%;color:var(--portal-ink);font-size:15px;font-weight:700;line-height:1.55;overflow-wrap:anywhere;white-space:normal;overflow:visible;text-overflow:clip}
+body.portal-page[data-network-page="status"] .action-row {grid-area:actions;gap:10px;margin:0}
+body.portal-page[data-network-page="status"] .act-btn,
+body.portal-page[data-network-page="success"] .message-action,
+body.portal-page[data-network-page="logout"] .message-action {
+  min-height:52px;
+  margin:0;
+  padding:11px 15px;
+  gap:9px;
+  border:1px solid var(--portal-line);
+  border-radius:18px;
+  font-family:var(--font-family-ui);
+  font-size:14px;
+  font-weight:700;
+  line-height:1.5;
+  text-decoration:none;
+}
+body.portal-page[data-network-page="status"] .act-refresh {background:var(--portal-card);color:var(--portal-blue);box-shadow:none}
+body.portal-page[data-network-page="status"] .act-logout {border-color:#e7b5ba;background:#fff3f4;color:#a82b3b;box-shadow:none}
+body.portal-page[data-network-page="status"] .act-app,
+body.portal-page[data-network-page="success"] .message-action,
+body.portal-page[data-network-page="logout"] .message-action {
+  border-color:#78d7f3;
+  background:#009adb;
+  color:#fff;
+  box-shadow:0 0 0 1px #afeaff,0 5px 12px #17b2e11a;
+}
+body.portal-page[data-network-page="status"] .act-app {grid-area:points;width:100%;margin:0}
+body.portal-page[data-network-page="status"] .last-updated {grid-area:updated;margin:2px 0 0;color:var(--portal-muted);font-size:11px;line-height:1.7;font-weight:400;text-align:center}
+body.portal-page[data-network-page="status"] .powered,
+body.portal-page .portal-message-app>.powered {margin:0;padding:0 20px 22px!important;color:var(--portal-muted);font-size:11px;line-height:1.7;text-align:center}
+body.portal-page[data-network-page="status"] .powered a,
+body.portal-page .portal-message-app>.powered a {color:var(--portal-blue);font-weight:500}
+
+/* Session messages use one centered card, the same logo/navigation and the glossy login action. */
+body.portal-page[data-network-page="success"] .message-card,
+body.portal-page[data-network-page="logout"] .message-card {
+  width:calc(100% - 68px);
+  max-width:none;
+  margin:24px 34px;
+  padding:0;
+  overflow:hidden;
+  border:1px solid var(--portal-line);
+  border-radius:30px;
+  background:var(--portal-card);
+  box-shadow:0 6px 24px #36baf411;
+  text-align:center;
+}
+body.portal-page .portal-message-app .message-body {width:100%;max-width:610px;margin:0 auto;padding:36px 26px}
+body.portal-page[data-network-page="success"] .message-icon,
+body.portal-page[data-network-page="logout"] .message-icon {
+  width:78px;
+  height:78px;
+  margin:0 auto 16px;
+  border:1px solid var(--portal-line);
+  border-radius:25px;
+  box-shadow:none;
+  font-size:31px;
+}
+body.portal-page[data-network-page="success"] .success-icon {background:#eefaf3;color:#156b42;border-color:#b6e8cd}
+body.portal-page[data-network-page="logout"] .logout-icon {background:var(--portal-soft);color:var(--portal-blue)}
+body.portal-page .portal-message-app .message-network-state {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  min-height:0;
+  margin:0 auto 10px;
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  color:var(--portal-muted);
+  font-size:12px;
+  font-weight:500;
+}
+body.portal-page .portal-message-app .message-network-state i {color:var(--portal-blue)}
+body.portal-page[data-network-page="success"] .message-eyebrow,
+body.portal-page[data-network-page="logout"] .message-eyebrow {
+  min-height:29px;
+  margin:0 0 11px;
+  padding:5px 12px;
+  border:1px solid var(--portal-line);
+  border-radius:10px;
+  background:var(--portal-soft);
+  color:var(--portal-blue);
+  font-size:12px;
+  font-weight:500;
+}
+body.portal-page[data-network-page="success"] .message-card h1,
+body.portal-page[data-network-page="logout"] .message-card h1 {margin:0 0 10px;color:var(--portal-ink);font-size:34px;font-weight:900;line-height:1.45}
+body.portal-page[data-network-page="success"] .message-card p,
+body.portal-page[data-network-page="logout"] .message-card p {max-width:510px;margin:0 auto 23px;color:var(--portal-muted);font-size:15px;font-weight:400;line-height:1.85}
+body.portal-page[data-network-page="success"] .message-progress {min-height:48px;margin:0 0 15px;border:1px solid var(--portal-line);border-radius:16px;background:var(--portal-soft);color:var(--portal-muted);font-size:13px;font-weight:500}
+body.portal-page[data-network-page="success"] .spinner {border-color:var(--portal-line);border-top-color:var(--portal-blue)}
+body.portal-page[data-network-page="success"] .message-action,
+body.portal-page[data-network-page="logout"] .message-action {min-height:56px;font-size:17px}
+
+html[data-theme="dark"] body.portal-page[data-network-page="status"] .live-badge,
+html[data-theme="dark"] body.portal-page[data-network-page="status"] .icon-time,
+html[data-theme="dark"] body.portal-page[data-network-page="success"] .success-icon {border-color:#386e59;background:#153b2e;color:#8ae3b2}
+html[data-theme="dark"] body.portal-page[data-network-page="status"] .live-dot {background:#8ae3b2;box-shadow:0 0 0 4px #8ae3b212}
+html[data-theme="dark"] body.portal-page[data-network-page="status"] .icon-ul {background:#332b50;color:#c8b7f4;border-color:#625280}
+html[data-theme="dark"] body.portal-page[data-network-page="status"] .act-logout {border-color:#834b59;background:#402a36;color:#ffb7c2}
+html[data-theme="dark"] body.portal-page[data-network-page="status"] .user-card,
+html[data-theme="dark"] body.portal-page[data-network-page="status"] .data-card,
+html[data-theme="dark"] body.portal-page[data-network-page="status"] .stat-card,
+html[data-theme="dark"] body.portal-page[data-network-page="status"] .no-data-box,
+html[data-theme="dark"] body.portal-page .portal-message-app .message-card {box-shadow:0 6px 24px #0002}
+
+@media(max-width:620px) {
+  body.portal-page[data-network-page="status"] .session-live-row {margin:16px 16px 0}
+  body.portal-page[data-network-page="status"] .status-content {grid-template-columns:minmax(0,1fr);grid-template-areas:"heading" "user" "balance" "stats" "actions" "points" "updated";padding:19px 16px 20px;gap:12px}
+  body.portal-page[data-network-page="status"] .status-heading h1 {font-size:28px}
+  body.portal-page[data-network-page="status"] .status-heading p {font-size:13px}
+  body.portal-page[data-network-page="status"] .user-card {padding:14px 16px;border-radius:21px}
+  body.portal-page[data-network-page="status"] .user-name {font-size:20px}
+  body.portal-page[data-network-page="status"] .data-card,
+  body.portal-page[data-network-page="status"] .no-data-box {min-height:245px;padding:20px 14px;border-radius:24px}
+  body.portal-page[data-network-page="status"] .stat-card {min-height:118px;padding:13px 9px;border-radius:18px}
+  body.portal-page[data-network-page="status"] .act-btn {font-size:13px}
+  body.portal-page[data-network-page="success"] .message-card,
+  body.portal-page[data-network-page="logout"] .message-card {width:calc(100% - 32px);margin:22px 16px;border-radius:25px}
+  body.portal-page .portal-message-app .message-body {padding:28px 20px}
+  body.portal-page[data-network-page="success"] .message-card h1,
+  body.portal-page[data-network-page="logout"] .message-card h1 {font-size:28px}
+  body.portal-page[data-network-page="success"] .message-card p,
+  body.portal-page[data-network-page="logout"] .message-card p {font-size:14px}
+}
+@media(max-width:359px) {
+  body.portal-page[data-network-page="status"] .session-live-row {margin-right:12px;margin-left:12px}
+  body.portal-page[data-network-page="status"] .hdr-date {font-size:10px}
+  body.portal-page[data-network-page="status"] .hdr-date strong {font-size:10px}
+  body.portal-page[data-network-page="status"] .status-content {padding-right:12px;padding-left:12px}
+  body.portal-page[data-network-page="status"] .status-heading h1 {font-size:25px}
+  body.portal-page[data-network-page="status"] .user-name {font-size:18px}
+  body.portal-page[data-network-page="status"] .stats-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  body.portal-page[data-network-page="status"] .stat-label {font-size:11px}
+  body.portal-page[data-network-page="status"] .stat-value {font-size:13px}
+  body.portal-page[data-network-page="status"] .action-row {grid-template-columns:1fr 1fr}
+  body.portal-page[data-network-page="status"] .act-btn {padding:10px 8px;font-size:12px;gap:6px}
+  body.portal-page .portal-message-app .message-body {padding:24px 14px}
+  body.portal-page[data-network-page="success"] .message-card h1,
+  body.portal-page[data-network-page="logout"] .message-card h1 {font-size:25px}
+  body.portal-page[data-network-page="success"] .message-action,
+  body.portal-page[data-network-page="logout"] .message-action {font-size:15px}
+}
+@media(prefers-reduced-motion:reduce) {body.portal-page .circle-bar,body.portal-page .spinner {animation:none!important;transition:none!important}}

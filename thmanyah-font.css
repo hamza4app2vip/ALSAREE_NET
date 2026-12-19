@@ -1,0 +1,58 @@
+/* ALSAREE UI is the locally supplied brand typeface. No network font is needed. */
+@font-face {
+  font-family: "ALSAREE UI";
+  src: url("../assets/fonts/Alsaree_font.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+body[data-network-page] {
+  --font-family-ui: "ALSAREE UI", Tahoma, Arial, sans-serif;
+  --font-family-heading: "ALSAREE UI", Tahoma, Arial, sans-serif;
+  --font-features-ui: normal;
+  --font-features-heading: normal;
+  font-family: var(--font-family-ui);
+  font-feature-settings: var(--font-features-ui);
+  font-synthesis: none;
+}
+
+/* Native controls inherit the family of their enclosing text or heading. */
+body[data-network-page] :is(button, input, select, textarea) {
+  font-family: inherit;
+  font-feature-settings: inherit;
+}
+
+body[data-network-page] :is(h1, h2, h3, h4, h5, h6, .thmanyah-display) {
+  font-family: var(--font-family-heading);
+  font-feature-settings: var(--font-features-heading);
+  font-variant-numeric: lining-nums;
+  letter-spacing: normal;
+}
+
+/* Keep styled fragments inside a heading in the Display family.
+ * Icon elements and their pseudo-elements keep their existing icon fonts. */
+body[data-network-page] :is(h1, h2, h3, h4, h5, h6, .thmanyah-display)
+  :is(span, strong, b, em, small, a, button) {
+  font-family: inherit;
+  font-feature-settings: inherit;
+}
+
+/* Replace explicit Arial/Tajawal overrides used for numbers and links. */
+body[data-network-page] :is(
+  .speed-card > b,
+  .speed-inline-option b,
+  .speed-option > b,
+  .points-portal-address > a,
+  .home-portal-url,
+  .contact-lines a,
+  .footer-brand small
+) {
+  font-family: var(--font-family-ui);
+  font-feature-settings: var(--font-features-ui);
+}
+
+body[data-network-page] :is(.connection-step, .pkg-price, .pkg-cur) {
+  font-family: var(--font-family-ui);
+  font-feature-settings: var(--font-features-ui);
+}

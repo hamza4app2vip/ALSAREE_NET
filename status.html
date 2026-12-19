@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#f5f3ec">
+    <title>حالة الاتصال - شبكة السريع نت</title>
+    <link rel="icon" type="image/png" href="assets/img/logo.png">
+    <link rel="alternate icon" href="assets/img/favicon.ico">
+    <link rel="stylesheet" href="css/portal-icons.css">
+    <script src="js/network-config.js?v=20261219-01"></script>
+    <script>(function(){try{if(window.CSS&&CSS.supports&&CSS.supports('color','var(--compat)')&&localStorage.getItem('theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}})();</script>
+    <link rel="stylesheet" href="css/floating-portal.css?v=7">
+</head>
+<body class="portal-page floating-portal" data-network-page="status">
+<div class="app status-portal-page portal-app">
+    <header class="floating-header">
+      <a class="floating-brand optical-surface" data-portal-home href="status.html">
+        <img src="assets/img/logo.png" width="32" height="32" alt="">
+        <span class="floating-brand-title" data-network-name>شبكة السريع نت</span>
+      </a>
+      <button class="floating-theme optical-surface" data-portal-theme type="button" aria-label="تفعيل الوضع الداكن" aria-pressed="false">
+        <span class="theme-moon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 15A9 9 0 0 1 9 3.4 9 9 0 1 0 20.6 15Z"/></svg></span><span class="theme-sun"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></span>
+      </button>
+    </header>
+    <nav class="floating-nav optical-surface" aria-label="التنقل الرئيسي">
+      <a href="status.html" data-portal-home aria-current="page"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM9 21v-7h6v7"/></svg><span>الرئيسية</span></a>
+      <a href="alkuraimi.html" data-portal-route><img src="assets/img/kuraimi_logo.webp" width="22" height="22" alt=""><span>الكريمي</span></a>
+      <a href="packages.html" data-portal-route><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 7 9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4m-9 4v10m-4-16 8 4"/></svg><span>الباقات</span></a>
+      <a href="services.html" data-portal-route><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>الخدمات</span></a>
+    </nav>
+    <div class="session-live-row">
+                <div class="live-badge"><span class="live-dot" aria-hidden="true"></span><span>جلسة نموذجية</span></div>
+                <div class="hdr-date" id="hdr-date" aria-live="polite"></div>
+    </div>
+
+    <main class="content status-content">
+        <section class="status-heading"><h1>حالة الاتصال</h1><p>تابع استهلاك الباقة ومدة الجلسة، وحدّث البيانات متى احتجت.</p></section>
+
+        
+
+        
+        <section class="user-card" aria-label="بيانات المستخدم المتصل">
+            <div class="user-avatar"><i class="fas fa-wifi" aria-hidden="true"></i></div>
+            <div class="user-info">
+                <div class="user-greeting">أهلاً بعودتك</div>
+                <div class="user-name">999999</div>
+            </div>
+        </section>
+        
+        <div id="progress-container"></div>
+
+        <div class="stats-grid">
+            <div class="stat-card"><div class="stat-icon icon-rem"><i class="fas fa-hourglass-half" aria-hidden="true"></i></div><div class="stat-label">الوقت المتبقي</div><div class="stat-value">2d1h39m42s</div></div>
+            <div class="stat-card status-data-hidden" id="data-used-card"><div class="stat-icon icon-dl"><i class="fas fa-cloud-download-alt" aria-hidden="true"></i></div><div class="stat-label">المستخدم</div><div class="stat-value" id="data-used">--</div></div>
+            <div class="stat-card status-data-hidden" id="data-limit-card"><div class="stat-icon icon-rem"><i class="fas fa-hdd" aria-hidden="true"></i></div><div class="stat-label">إجمالي الباقة</div><div class="stat-value" id="data-limit">--</div></div>
+            <div class="stat-card"><div class="stat-icon icon-dl"><i class="fas fa-arrow-down" aria-hidden="true"></i></div><div class="stat-label">تحميل الجلسة</div><div class="stat-value">1242.4 KiB</div></div>
+            <div class="stat-card"><div class="stat-icon icon-ul"><i class="fas fa-arrow-up" aria-hidden="true"></i></div><div class="stat-label">رفع الجلسة</div><div class="stat-value">338.5 KiB</div></div>
+            <div class="stat-card"><div class="stat-icon icon-time"><i class="fas fa-clock" aria-hidden="true"></i></div><div class="stat-label">مدة الاتصال</div><div class="stat-value">1m55s</div></div>
+
+        </div>
+
+        <div class="action-row">
+            <a href="http://a.net/logout" class="act-btn act-logout"><i class="fas fa-sign-out-alt" aria-hidden="true"></i><span>خروج</span></a>
+            <a href="http://a.net/status" class="act-btn act-refresh"><i class="fas fa-sync-alt" aria-hidden="true"></i><span>تحديث</span></a>
+        </div>
+        <a data-network-points-portal data-points-only hidden aria-hidden="true" href="https://lo.radiusos.org/portal/login" target="_blank" rel="noopener noreferrer" class="act-btn act-app"><i class="fas fa-coins" aria-hidden="true"></i><span>فتح بوابة النقاط</span></a>
+        <a class="secondary-action status-stream" data-live-stream-only data-network-live-link href="http://192.168.2.201/"><i class="fas fa-wifi" aria-hidden="true"></i> البث المباشر للمباريات · شاهد قناتَي شبكة السريع نت</a>
+        <p class="last-updated" id="last-updated" aria-live="polite"></p>
+    </main>
+    <footer class="powered">تقنيات ودعم <a data-network-whatsapp href="https://wa.me/967773883557" target="_blank" rel="noopener noreferrer">RadiusOS عبر واتساب</a></footer>
+</div>
+
+<!-- NOTE: Captured connection status snapshot. Values inside this HTML and js/status.js
+     (username, bytes-in/out, uptime, session-time-left, RADIUS counters) must be replaced with
+     authentic RouterOS template variables before production deployment. -->
+<script src="js/portal-utils.js?v=20261219-01"></script>
+<script src="js/status.js?v=20261219-01"></script>
+<script src="js/login-success.js?v=20260710-01"></script>
+<script src="js/network-config-apply.js?v=20261219-01"></script>
+<script src="js/portal-theme.js?v=20261219-01"></script>
+  <script src="js/portal-shell.js?v=2"></script>
+</body>
+</html>

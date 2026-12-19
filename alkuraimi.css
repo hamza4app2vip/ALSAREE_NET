@@ -1,0 +1,206 @@
+.kuraimi-app{max-width:520px;overflow:hidden}
+.kuraimi-content{padding-bottom:24px}
+.kuraimi-content-inner{padding-bottom:26px}
+.kuraimi-back-button{text-decoration:none}
+.kuraimi-back-button i{transform:rotate(180deg)}
+
+.kuraimi-hero{
+    margin:0 0 14px;
+    padding:18px;
+    border:1px solid #c9e3d8;
+    border-radius:24px;
+    background:var(--brand-soft);
+    box-shadow:0 12px 28px rgba(16,35,29,.07);
+}
+.kuraimi-kicker{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    margin-bottom:13px;
+    padding:6px 9px;
+    border-radius:999px;
+    background:var(--card);
+    color:var(--brand-strong);
+    font-size:10px;
+    font-weight:800;
+}
+.kuraimi-hero-heading{display:flex;align-items:flex-start;gap:12px}
+.kuraimi-hero-icon{
+    display:flex;
+    flex:0 0 50px;
+    align-items:center;
+    justify-content:center;
+    width:50px;
+    height:50px;
+    border-radius:17px;
+    background:var(--card);
+    color:var(--brand);
+    font-size:22px;
+    box-shadow:0 8px 18px rgba(14,51,76,.08);
+}
+.kuraimi-hero h1{margin:0;color:var(--ink);font-size:22px;font-weight:800;line-height:1.3}
+.kuraimi-hero p{margin:5px 0 0;color:var(--muted);font-size:12px;font-weight:500;line-height:1.75}
+.kuraimi-benefits{display:flex;flex-wrap:wrap;gap:7px;margin-top:13px}
+.kuraimi-benefits span{display:inline-flex;align-items:center;gap:5px;color:var(--brand-strong);font-size:10px;font-weight:800}
+.kuraimi-benefits i{color:var(--success)}
+
+.kuraimi-account-card{
+    display:grid;
+    grid-template-columns:48px minmax(0,1fr) auto;
+    align-items:center;
+    gap:11px;
+    margin:0 0 17px;
+    padding:13px;
+    border:1px solid rgba(202,155,54,.52);
+    border-radius:21px;
+    background:var(--gold-soft);
+    box-shadow:0 10px 24px rgba(14,51,76,.06);
+}
+.kuraimi-account-icon{display:flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:15px;background:var(--card);color:var(--gold-ink);font-size:19px}
+.kuraimi-account-copy{min-width:0}
+.kuraimi-account-copy small{display:block;color:var(--muted);font-size:9px;font-weight:700}
+.kuraimi-account-copy strong{display:block;margin:1px 0;color:var(--ink);font-family:Arial,sans-serif;font-size:23px;letter-spacing:.4px;line-height:1.2}
+.kuraimi-account-copy span{display:block;color:var(--muted);font-size:9px;font-weight:600;line-height:1.45}
+.kuraimi-copy-button,.kuraimi-inline-account button{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:5px;
+    min-height:40px;
+    padding:8px 10px;
+    border:1px solid rgba(202,155,54,.45);
+    border-radius:12px;
+    background:var(--card);
+    color:var(--gold-ink);
+    font-family:inherit;
+    font-size:10px;
+    font-weight:800;
+}
+
+.kuraimi-packages,.kuraimi-guide,.kuraimi-notes{
+    margin:0 0 17px;
+    padding:16px;
+    border:1px solid var(--line);
+    border-radius:23px;
+    background:var(--card);
+    box-shadow:0 12px 28px rgba(14,51,76,.055);
+}
+.kuraimi-section-heading{display:flex;align-items:flex-start;gap:10px;margin-bottom:13px}
+.kuraimi-section-icon{display:flex;flex:0 0 40px;align-items:center;justify-content:center;width:40px;height:40px;border-radius:13px;background:var(--brand-soft);color:var(--brand);font-size:16px}
+.kuraimi-section-heading h2{margin:0;color:var(--ink);font-size:16px;font-weight:800;line-height:1.35}
+.kuraimi-section-heading p{margin:3px 0 0;color:var(--muted);font-size:10px;font-weight:600;line-height:1.55}
+.kuraimi-amount-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(72px,1fr));gap:8px;margin-bottom:10px}
+.kuraimi-amount{padding:9px 3px;border:1px solid var(--line);border-radius:14px;background:var(--paper);text-align:center}
+.kuraimi-amount b{display:block;color:var(--brand-strong);font-size:16px;font-weight:800;line-height:1}
+.kuraimi-amount small{display:block;margin-top:4px;color:var(--muted);font-size:8px;font-weight:700}
+.kuraimi-exclusive-card{display:grid;grid-template-columns:42px minmax(0,1fr) auto;align-items:center;gap:9px;padding:11px;border:1px solid rgba(202,155,54,.5);border-radius:17px;background:var(--gold-soft)}
+.kuraimi-exclusive-icon{display:flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:13px;background:var(--card);color:var(--gold-ink);font-size:17px}
+.kuraimi-exclusive-copy{min-width:0}
+.kuraimi-exclusive-label{display:inline-block;margin-bottom:3px;color:var(--gold-ink);font-size:8px;font-weight:800}
+.kuraimi-exclusive-copy strong{display:block;color:var(--ink);font-size:12px;font-weight:800;line-height:1.35}
+.kuraimi-exclusive-copy small{display:block;margin-top:2px;color:var(--muted);font-size:8.5px;font-weight:600;line-height:1.45}
+.kuraimi-exclusive-amounts{display:grid;gap:4px}
+.kuraimi-exclusive-amounts b{min-width:45px;padding:5px 6px;border-radius:9px;background:var(--card);color:var(--gold-ink);font-size:10px;text-align:center}
+.kuraimi-exact-amount{display:flex;align-items:flex-start;gap:8px;margin:10px 0 0;padding:9px 10px;border-radius:13px;background:var(--brand-soft);color:var(--muted);font-size:10px;font-weight:700;line-height:1.65}
+.kuraimi-exact-amount i{margin-top:3px;color:var(--brand)}
+
+.kuraimi-guide{padding-right:13px;padding-left:13px}
+.kuraimi-guide-heading{padding:3px 3px 0}
+.kuraimi-steps{margin:0;padding:0;list-style:none}
+.kuraimi-step{margin:0 0 14px;padding:13px;border:1px solid var(--line);border-radius:19px;background:var(--paper)}
+.kuraimi-step:last-child{margin-bottom:0}
+.kuraimi-step-heading{display:grid;grid-template-columns:36px minmax(0,1fr);align-items:start;gap:9px;margin-bottom:10px}
+.kuraimi-step-number{display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:12px;background:var(--brand);color:#fff;font-family:Arial,sans-serif;font-size:15px;font-weight:800;box-shadow:0 7px 15px rgba(47,120,168,.2)}
+.kuraimi-step-heading h3{margin:0;color:var(--ink);font-size:14px;font-weight:800;line-height:1.35}
+.kuraimi-step-heading p{margin:3px 0 0;color:var(--muted);font-size:10px;font-weight:600;line-height:1.65}
+.kuraimi-step-heading p b{color:var(--ink);font-family:Arial,sans-serif;font-size:11px}
+.kuraimi-step-image-wrap{display:block;max-width:340px;margin:0 auto;overflow:hidden;border:1px solid #e5e1ea;border-radius:15px;background:#f8f7fb;box-shadow:0 8px 20px rgba(20,30,42,.08)}
+.kuraimi-step-image{display:block;width:100%;height:auto}
+.kuraimi-step-image-final{max-width:250px}
+.kuraimi-step-final .kuraimi-step-number{background:var(--success)}
+.kuraimi-inline-account{display:flex;align-items:center;gap:7px;margin:-1px 0 10px;padding:8px 9px;border:1px dashed rgba(202,155,54,.65);border-radius:13px;background:var(--gold-soft)}
+.kuraimi-inline-account span{color:var(--muted);font-size:9px;font-weight:700}
+.kuraimi-inline-account strong{margin-right:auto;color:var(--ink);font-family:Arial,sans-serif;font-size:14px}
+.kuraimi-inline-account button{min-height:32px;padding:5px 7px;font-size:9px}
+.kuraimi-example-warning{display:flex;align-items:flex-start;gap:7px;margin:10px 0 0;padding:8px 9px;border-radius:12px;background:#fff4e8;color:#805224;font-size:9px;font-weight:700;line-height:1.6}
+.kuraimi-example-warning i{margin-top:2px;color:#b87522}
+
+.kuraimi-reference-card{display:grid;grid-template-columns:48px minmax(0,1fr);align-items:center;gap:11px;margin:0 0 17px;padding:14px;border:1px solid rgba(22,131,93,.28);border-radius:20px;background:#eef9f4}
+.kuraimi-reference-icon{display:flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:15px;background:#fff;color:var(--success);font-size:19px}
+.kuraimi-reference-card h2{margin:0;color:#155f48;font-size:14px;font-weight:800}
+.kuraimi-reference-card p{margin:4px 0 0;color:#3d6859;font-size:10px;font-weight:600;line-height:1.65}
+.kuraimi-notes h2{margin:0 0 9px;color:var(--ink);font-size:14px;font-weight:800}
+.kuraimi-notes h2 i{margin-left:6px;color:var(--brand)}
+.kuraimi-notes ul{margin:0;padding:0 18px 0 0;color:var(--muted)}
+.kuraimi-notes li{margin:0 0 6px;font-size:10px;font-weight:600;line-height:1.65}
+.kuraimi-notes li:last-child{margin-bottom:0}
+.kuraimi-login-action{width:100%;margin:0;text-decoration:none}
+.kuraimi-support-note{margin:9px 0 0;color:var(--muted);font-size:9px;font-weight:600;line-height:1.55;text-align:center}
+.kuraimi-toast{position:fixed;z-index:110;right:50%;bottom:20px;display:none;width:calc(100% - 32px);max-width:420px;padding:11px 14px;border-radius:14px;background:#102d45;color:#fff;font-size:11px;font-weight:800;text-align:center;box-shadow:0 14px 34px rgba(0,0,0,.2);transform:translateX(50%)}
+.kuraimi-toast.show{display:block}
+
+[data-theme="dark"] .kuraimi-hero{border-color:#264c40;background:#102922}
+[data-theme="dark"] .kuraimi-account-card,[data-theme="dark"] .kuraimi-exclusive-card,[data-theme="dark"] .kuraimi-inline-account{border-color:#6e5a2d;background:#2b2516}
+[data-theme="dark"] .kuraimi-step-image-wrap{border-color:#2b473f;background:#0b1f1a}
+[data-theme="dark"] .kuraimi-example-warning{background:#34271b;color:#f0c78d}
+[data-theme="dark"] .kuraimi-reference-card{border-color:#285d4e;background:#102e29}
+[data-theme="dark"] .kuraimi-reference-icon{background:#0b2235}
+[data-theme="dark"] .kuraimi-reference-card h2{color:#87e1bd}
+[data-theme="dark"] .kuraimi-reference-card p{color:#b4d6c8}
+
+@media(max-width:370px){
+    .kuraimi-hero,.kuraimi-packages,.kuraimi-notes{padding:13px}
+    .kuraimi-hero h1{font-size:19px}
+    .kuraimi-account-card{grid-template-columns:42px minmax(0,1fr) auto;padding:10px;gap:8px}
+    .kuraimi-account-icon{width:42px;height:42px}
+    .kuraimi-account-copy strong{font-size:19px}
+    .kuraimi-copy-button{padding-right:8px;padding-left:8px}
+    .kuraimi-amount-grid{gap:5px}
+    .kuraimi-exclusive-card{grid-template-columns:36px minmax(0,1fr);gap:7px}
+    .kuraimi-exclusive-icon{width:36px;height:36px}
+    .kuraimi-exclusive-amounts{grid-column:1/-1;grid-template-columns:1fr 1fr}
+    .kuraimi-step{padding:10px}
+    .kuraimi-step-heading{grid-template-columns:32px minmax(0,1fr);gap:7px}
+    .kuraimi-step-number{width:32px;height:32px}
+    .kuraimi-inline-account{flex-wrap:wrap}
+    .kuraimi-inline-account strong{margin-right:0}
+    .kuraimi-inline-account button{margin-right:auto}
+}
+
+@media(min-width:640px){
+    .kuraimi-app{max-width:520px}
+}
+
+.kuraimi-unavailable{
+    text-align:center;
+    padding:30px 22px;
+    margin:10px 0 24px;
+}
+.kuraimi-unavailable-icon{
+    display:grid;place-items:center;
+    width:64px;height:64px;margin:0 auto 14px;
+    border-radius:20px;
+    background:var(--gold-soft);
+    border:1px solid var(--gold-line);
+    color:var(--gold);font-size:26px;
+}
+.kuraimi-unavailable-badge{
+    display:inline-flex;align-items:center;justify-content:center;
+    padding:4px 12px;border-radius:999px;
+    background:var(--gold-soft);border:1px solid var(--gold-line);
+    color:var(--gold);font-size:12px;font-weight:800;margin-bottom:10px;
+}
+.kuraimi-unavailable h1{
+    margin:0 0 8px;font-size:22px;font-weight:900;line-height:1.35;color:var(--ink);
+}
+.kuraimi-unavailable p{
+    margin:0 0 20px;font-size:14px;line-height:1.75;color:var(--muted);
+}
+.kuraimi-unavailable-actions{display:grid;gap:10px}
+.kuraimi-unavailable-call{
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    min-height:48px;padding:10px 16px;border-radius:15px;
+    background:var(--paper);border:1px solid var(--line);
+    color:var(--ink);font-size:14.5px;font-weight:700;
+}
+.kuraimi-unavailable-call:hover{border-color:var(--brand);color:var(--brand)}

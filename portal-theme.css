@@ -1,0 +1,123 @@
+/* ==========================================================================
+   شبكة السريع نت (ALSAREE NET) — طبقة توحيد التصميم للصفحات الفرعية
+   تُحمَّل آخر ملف في كل صفحة (عدا login.html) لتطابق التصميم الجديد:
+   هوية الزمرد الدافئ والذهب المصقول على خلفية عاجية + وضع داكن متناغم.
+   ========================================================================== */
+:root{
+  --portal-page:#f5f3ec; --portal-paper:#f9f7f1; --portal-card:#ffffff;
+  --portal-soft:#e7f5f0; --portal-ink:#10231d; --portal-muted:#5f736b;
+  --portal-line:#e4dfd2; --portal-blue:#0b7556; --portal-blue-strong:#064a36;
+  --portal-gold:#875106; --portal-gold-soft:#fdf6e8; --portal-gold-line:#e9cb90;
+  --portal-success:#096747; --portal-danger:#9d202b; --portal-focus:#0b7556;
+  --portal-shadow:0 1px 2px rgba(16,35,29,.04),0 14px 34px -16px rgba(16,35,29,.14);
+  --portal-backdrop:rgba(6,20,16,.58);
+  --pt-primary:#0b7556; --pt-primary-700:#064a36; --pt-accent:#16a078;
+  --pt-line-strong:#cfc8b7;
+  --pt-shadow-primary:0 12px 26px -10px rgba(11,117,86,.52);
+}
+:root[data-theme="dark"]{
+  --portal-page:#08110f; --portal-paper:#152622; --portal-card:#0f1d1a;
+  --portal-soft:#1b312c; --portal-ink:#edf6f2; --portal-muted:#8ba79d;
+  --portal-line:#223c35; --portal-blue:#24c493; --portal-blue-strong:#48deb0;
+  --portal-gold:#f5cb78; --portal-gold-soft:rgba(235,178,76,.1); --portal-gold-line:rgba(235,178,76,.38);
+  --portal-success:#6ce6bc; --portal-danger:#ff9ea7; --portal-focus:#48deb0;
+  --portal-shadow:0 18px 38px -16px rgba(0,0,0,.62);
+  --pt-primary:#24c493; --pt-primary-700:#0f8461; --pt-accent:#48deb0;
+  --pt-line-strong:#31544a;
+  --pt-shadow-primary:0 12px 28px -10px rgba(36,196,147,.48);
+}
+
+/* Page background: warm architectural canvas with botanical emerald & brass glow */
+html:has(body.portal-page){background:var(--portal-page)}
+body[data-network-page].portal-page{
+  background:
+    radial-gradient(960px 460px at 100% -6%,rgba(11,117,86,.12),transparent 62%),
+    radial-gradient(760px 440px at -8% 12%,rgba(194,125,24,.10),transparent 58%),
+    radial-gradient(rgba(16,35,29,.045) 1px,transparent 1px),
+    var(--portal-page) !important;
+  background-size:auto,auto,22px 22px,auto !important;
+  background-attachment:fixed !important;
+  -webkit-font-smoothing:antialiased;
+}
+:root[data-theme="dark"] body[data-network-page].portal-page{
+  background:
+    radial-gradient(1000px 520px at 100% -8%,rgba(36,196,147,.15),transparent 62%),
+    radial-gradient(760px 440px at -10% 10%,rgba(235,178,76,.08),transparent 58%),
+    radial-gradient(rgba(237,246,242,.035) 1px,transparent 1px),
+    var(--portal-page) !important;
+  background-size:auto,auto,24px 24px,auto !important;
+}
+body.portal-page .portal-app{
+  width:100%;max-width:680px;
+  background:transparent !important;
+  overflow:visible;
+}
+body.portal-page .portal-app::before,
+:root[data-theme="dark"] body.portal-page .portal-app::before{display:none !important;content:none !important}
+
+/* Header */
+body.portal-page .portal-header{padding:16px 16px 18px}
+body.portal-page :is(.portal-back,.portal-theme-toggle),
+:root[data-theme="dark"] body.portal-page :is(.portal-back,.portal-theme-toggle){
+  width:44px;height:44px;border-radius:14px;
+  background:var(--portal-card);border:1px solid var(--portal-line);
+  color:var(--portal-ink);font-size:17px;
+  box-shadow:0 1px 2px rgba(16,35,29,.05);
+  transition:transform .15s,border-color .2s,color .2s;
+}
+body.portal-page :is(.portal-back,.portal-theme-toggle):hover{border-color:var(--pt-primary);color:var(--pt-primary);background:var(--portal-card)}
+body.portal-page :is(.portal-back,.portal-theme-toggle):active{transform:scale(.94)}
+:root[data-theme="dark"] body.portal-page .portal-theme-toggle{color:#ebb24c}
+body.portal-page .thmanyah-brand .brand-symbol{border-radius:12px;filter:drop-shadow(0 6px 12px rgba(6,74,54,.24))}
+
+/* Cards */
+body.portal-page .portal-card{
+  border:1px solid var(--portal-line);
+  border-radius:26px;
+  background:var(--portal-card);
+  box-shadow:var(--portal-shadow);
+}
+
+/* Primary actions */
+body.portal-page .portal-primary,
+body.portal-page .kuraimi-login-action,
+body.portal-page .guide-primary-action,
+body.portal-page .guide-bottom-actions .btn,
+body.portal-page[data-network-page="instructions"] .instructions-btn,
+body.portal-page[data-network-page="mac"] .help-actions .message-action,
+body.portal-page[data-network-page="status"] .act-app,
+body.portal-page[data-network-page="success"] .message-action,
+body.portal-page[data-network-page="logout"] .message-action{
+  border:0 !important;
+  border-radius:15px !important;
+  background:linear-gradient(135deg,var(--pt-primary-700),var(--pt-primary) 55%,var(--pt-accent)) !important;
+  color:#fff !important;
+  box-shadow:var(--pt-shadow-primary) !important;
+  transition:filter .2s,transform .15s,box-shadow .2s;
+}
+body.portal-page :is(.portal-primary,.kuraimi-login-action,.guide-primary-action,.instructions-btn,.message-action,.act-app):hover{filter:brightness(1.06)}
+body.portal-page :is(.portal-primary,.kuraimi-login-action,.guide-primary-action,.instructions-btn,.message-action,.act-app):active{transform:scale(.98)}
+
+/* Secondary variant keeps a calm outlined look */
+body.portal-page .message-action.secondary,
+body.portal-page[data-network-page="mac"] .help-actions .message-action.secondary{
+  background:var(--portal-paper) !important;
+  border:1px solid var(--pt-line-strong) !important;
+  color:var(--portal-ink) !important;
+  box-shadow:none !important;
+}
+body.portal-page .help-actions{gap:10px}
+body.portal-page .help-actions .message-action{width:100%;margin:0 !important}
+
+/* Focus & selection */
+body.portal-page :is(a,button,input,summary):focus-visible{outline:3px solid var(--portal-focus);outline-offset:3px}
+body.portal-page ::selection{background:rgba(11,117,86,.2)}
+
+body.portal-page .portal-footer,body.portal-page .powered{color:var(--portal-muted)}
+
+@media (min-width:600px){
+  body.portal-page .portal-header{padding:22px 24px 20px}
+}
+@media (prefers-reduced-motion:reduce){
+  body.portal-page *{transition-duration:.001ms !important}
+}

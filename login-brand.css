@@ -1,0 +1,85 @@
+/* Portal brand wordmark: licensed display type and SVG emblem in both themes. */
+body[data-network-page] .hdr-brand.thmanyah-brand {
+  display: flex;
+  flex-direction: row;
+  direction: ltr;
+  align-items: center;
+  justify-content: center;
+  gap: calc(9 * var(--u));
+  width: calc(330 * var(--u));
+  height: calc(94 * var(--u));
+  min-height: 0;
+  max-width: none;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  box-shadow: none;
+  text-decoration: none;
+  filter: none;
+}
+.thmanyah-brand .brand-symbol {
+  display: block;
+  flex: 0 0 calc(84 * var(--u));
+  width: calc(84 * var(--u));
+  height: calc(84 * var(--u));
+  max-width: none;
+  object-fit: contain;
+  filter: none;
+}
+.thmanyah-brand .brand-wordmark {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  min-width: 0;
+  direction: rtl;
+  gap: calc(5 * var(--u));
+  overflow: visible;
+}
+body[data-network-page] .thmanyah-brand .brand-name {
+  display: block;
+  margin: 0;
+  font-family: var(--font-family-heading);
+  font-feature-settings: "salt" 1, "lnum" 1;
+  font-synthesis: none;
+  font-size: calc(36 * var(--u));
+  font-weight: 900;
+  letter-spacing: 0;
+  line-height: 1.35;
+  white-space: nowrap;
+  color: inherit;
+}
+body[data-network-page] .thmanyah-brand .brand-latin {
+  display: block;
+  direction: ltr;
+  font-family: var(--font-family-ui);
+  font-feature-settings: "salt" 1;
+  font-synthesis: none;
+  font-size: calc(13 * var(--u));
+  font-weight: 700;
+  letter-spacing: calc(1.2 * var(--u));
+  line-height: 1.25;
+  white-space: nowrap;
+  color: #875106;
+}
+:root[data-theme="dark"] .thmanyah-brand .brand-latin { color: #f5cb78; }
+.thmanyah-brand:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
+
+/* Keep breathing room beside the two header controls on narrow phones. */
+@media (max-width:359px) {
+  body[data-network-page] .hdr-brand.thmanyah-brand {
+    width: calc(310 * var(--u));
+    gap: calc(8 * var(--u));
+  }
+  .thmanyah-brand .brand-symbol {
+    flex-basis: calc(78 * var(--u));
+    width: calc(78 * var(--u));
+    height: calc(78 * var(--u));
+  }
+  body[data-network-page] .thmanyah-brand .brand-name {
+    font-size: calc(34 * var(--u));
+  }
+}
